@@ -1,0 +1,508 @@
+# Fuente: https://github.com/mauriciojacomeUPS/Practica-Docker/actions/runs/48894784672
+# Job 150370333820. Registro original de los ejercicios, extraido sin los pasos de checkout/upload.
+2026-12-11T23:05:22.1063756Z === Ejercicio 1: Cuotas y reinicio ===
+2026-12-11T23:05:22.1064184Z 
+2026-12-11T23:05:22.1064367Z $ docker version
+2026-12-11T23:05:23.9636342Z Client: Docker Engine - Community
+2026-12-11T23:05:23.9636880Z  Version:           29.4.2
+2026-12-11T23:05:23.9637257Z  API version:       1.54
+2026-12-11T23:05:23.9637555Z  Go version:        go1.26.2
+2026-12-11T23:05:23.9637889Z  Git commit:        055a478
+2026-12-11T23:05:23.9638204Z  Built:             Fri May  1 10:24:04 2026
+2026-12-11T23:05:23.9638720Z  OS/Arch:           linux/amd64
+2026-12-11T23:05:23.9639020Z  Context:           default
+2026-12-11T23:05:23.9639256Z 
+2026-12-11T23:05:23.9639376Z Server: Docker Engine - Community
+2026-12-11T23:05:23.9639703Z  Engine:
+2026-12-11T23:05:23.9640178Z   Version:          29.4.2
+2026-12-11T23:05:23.9640533Z   API version:      1.54 (minimum version 1.40)
+2026-12-11T23:05:23.9640922Z   Go version:       go1.26.2
+2026-12-11T23:05:23.9641267Z   Git commit:       d329809
+2026-12-11T23:05:23.9641599Z   Built:            Fri May  1 10:24:04 2026
+2026-12-11T23:05:23.9642077Z   OS/Arch:          linux/amd64
+2026-12-11T23:05:23.9642403Z   Experimental:     false
+2026-12-11T23:05:23.9642708Z  containerd:
+2026-12-11T23:05:23.9643011Z   Version:          v2.4.2
+2026-12-11T23:05:23.9643356Z   GitCommit:        b7a25261e029d68978bbf290df0a62fc819b3c51
+2026-12-11T23:05:23.9643741Z  runc:
+2026-12-11T23:05:23.9643996Z   Version:          1.5.3
+2026-12-11T23:05:23.9644287Z   GitCommit:        v1.5.3-0-g46365c62
+2026-12-11T23:05:23.9644671Z  docker-init:
+2026-12-11T23:05:23.9644944Z   Version:          0.19.0
+2026-12-11T23:05:23.9645272Z   GitCommit:        de40ad0
+2026-12-11T23:05:23.9661099Z 
+2026-12-11T23:05:23.9662349Z $ docker run -d --name almacen-cache --label laboratorio.docker.i=ci --memory=128m --cpus=0.5 --restart=unless-stopped redis:alpine
+2026-12-11T23:05:23.9807375Z Unable to find image 'redis:alpine' locally
+2026-12-11T23:05:24.2100125Z alpine: Pulling from library/redis
+2026-12-11T23:05:24.3242375Z f576f7c3a9cf: Pulling fs layer
+2026-12-11T23:05:24.3242902Z 541e7115be5c: Pulling fs layer
+2026-12-11T23:05:24.3243367Z fab26aba83d9: Pulling fs layer
+2026-12-11T23:05:24.3243651Z ca5e9f77f69e: Pulling fs layer
+2026-12-11T23:05:24.3243973Z 74c614fb2c68: Pulling fs layer
+2026-12-11T23:05:24.3244299Z 4f4fb700ef54: Pulling fs layer
+2026-12-11T23:05:24.3244611Z be6911281b58: Pulling fs layer
+2026-12-11T23:05:24.3833024Z f576f7c3a9cf: Download complete
+2026-12-11T23:05:24.3841609Z 4f4fb700ef54: Already exists
+2026-12-11T23:05:24.3842370Z ca5e9f77f69e: Download complete
+2026-12-11T23:05:24.3851695Z 541e7115be5c: Download complete
+2026-12-11T23:05:24.4837124Z 6a889b3d127b: Download complete
+2026-12-11T23:05:24.4838308Z 74c614fb2c68: Download complete
+2026-12-11T23:05:24.4839140Z a17ebae9b79a: Download complete
+2026-12-11T23:05:24.4839594Z be6911281b58: Download complete
+2026-12-11T23:05:24.5872736Z 541e7115be5c: Pull complete
+2026-12-11T23:05:24.5879071Z 74c614fb2c68: Pull complete
+2026-12-11T23:05:24.5884961Z be6911281b58: Pull complete
+2026-12-11T23:05:24.7843046Z fab26aba83d9: Download complete
+2026-12-11T23:05:25.2319549Z f576f7c3a9cf: Pull complete
+2026-12-11T23:05:25.2337134Z 4f4fb700ef54: Pull complete
+2026-12-11T23:05:25.2344879Z ca5e9f77f69e: Pull complete
+2026-12-11T23:05:25.2352698Z fab26aba83d9: Pull complete
+2026-12-11T23:05:25.2353431Z Digest: sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2
+2026-12-11T23:05:25.2354023Z Status: Downloaded newer image for redis:alpine
+2026-12-11T23:05:25.3322177Z 6f31231349a612519829572d76f78b550e49d9ebe135c1a6dade332b34849563
+2026-12-11T23:05:26.0018968Z 
+2026-12-11T23:05:26.0020160Z $ docker ps --filter name=almacen-cache
+2026-12-11T23:05:26.0191472Z CONTAINER ID   IMAGE          COMMAND                  CREATED        STATUS                  PORTS      NAMES
+2026-12-11T23:05:26.0192937Z 6f31231349a6   redis:alpine   "docker-entrypoint.s…"   1 second ago   Up Less than a second   6379/tcp   almacen-cache
+2026-12-11T23:05:26.0197411Z 
+2026-12-11T23:05:26.0198011Z $ docker inspect -f \{\{.Name\}\}\ Estado=\{\{.State.Status\}\}\ Memoria=\{\{.HostConfig.Memory\}\}\ NanoCPUs=\{\{.HostConfig.NanoCpus\}\}\ Reinicio=\{\{.HostConfig.RestartPolicy.Name\}\} almacen-cache
+2026-12-11T23:05:26.0312187Z /almacen-cache Estado=running Memoria=134217728 NanoCPUs=500000000 Reinicio=unless-stopped
+2026-12-11T23:05:26.0346324Z 
+2026-12-11T23:05:26.0347187Z === Ejercicio 2: Monitoreo ===
+2026-12-11T23:05:26.0347773Z 
+2026-12-11T23:05:26.0348394Z $ docker run -d --name pulso-sistema --label laboratorio.docker.i=ci alpine sh -c while\ true\;\ do\ date\;\ sleep\ 3\;\ done
+2026-12-11T23:05:26.0441135Z Unable to find image 'alpine:latest' locally
+2026-12-11T23:05:26.2353051Z latest: Pulling from library/alpine
+2026-12-11T23:05:26.3501084Z 916b0eb93fde: Pulling fs layer
+2026-12-11T23:05:26.4466736Z 916b0eb93fde: Download complete
+2026-12-11T23:05:26.4924389Z 468952b8c753: Download complete
+2026-12-11T23:05:26.4925130Z 06dcde07a92d: Download complete
+2026-12-11T23:05:26.4934374Z 916b0eb93fde: Pull complete
+2026-12-11T23:05:26.4935067Z Digest: sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
+2026-12-11T23:05:26.4935665Z Status: Downloaded newer image for alpine:latest
+2026-12-11T23:05:26.5233829Z 4a8ab340130d1115d5d8d51c0ddda4085c7cc7ffc7c245de8f978a0d1960bd39
+2026-12-11T23:05:41.5944641Z 
+2026-12-11T23:05:41.5945632Z $ docker stats --no-stream pulso-sistema
+2026-12-11T23:05:42.6098415Z CONTAINER ID   NAME            CPU %     MEM USAGE / LIMIT   MEM %     NET I/O       BLOCK I/O   PIDS
+2026-12-11T23:05:42.6099202Z 4a8ab340130d   pulso-sistema   0.00%     908KiB / 15.33GiB   0.01%     960B / 126B   0B / 0B     2
+2026-12-11T23:05:42.6108830Z 
+2026-12-11T23:05:42.6109052Z $ docker top pulso-sistema
+2026-12-11T23:05:42.6321736Z UID                 PID                 PPID                C                   STIME               TTY                 TIME                CMD
+2026-12-11T23:05:42.6322557Z root                2576                2551                0                   23:05               ?                   00:00:00            sh -c while true; do date; sleep 3; done
+2026-12-11T23:05:42.6323088Z root                2609                2576                0                   23:05               ?                   00:00:00            sleep 3
+2026-12-11T23:05:42.6334808Z 
+2026-12-11T23:05:42.6335122Z $ docker logs --tail 5 pulso-sistema
+2026-12-11T23:05:42.6435634Z Fri Dec 11 23:05:29 UTC 2026
+2026-12-11T23:05:42.6436130Z Fri Dec 11 23:05:32 UTC 2026
+2026-12-11T23:05:42.6443939Z Fri Dec 11 23:05:35 UTC 2026
+2026-12-11T23:05:42.6444579Z Fri Dec 11 23:05:38 UTC 2026
+2026-12-11T23:05:42.6444983Z Fri Dec 11 23:05:41 UTC 2026
+2026-12-11T23:05:42.6473719Z 
+2026-12-11T23:05:42.6474417Z === Ejercicio 3: Ciclo de vida ===
+2026-12-11T23:05:42.6474626Z 
+2026-12-11T23:05:42.6474847Z $ docker pause pulso-sistema
+2026-12-11T23:05:42.6711282Z pulso-sistema
+2026-12-11T23:05:42.6719816Z 
+2026-12-11T23:05:42.6720655Z $ docker ps --filter name=pulso-sistema
+2026-12-11T23:05:42.6882705Z CONTAINER ID   IMAGE     COMMAND                  CREATED          STATUS                   PORTS     NAMES
+2026-12-11T23:05:42.6883752Z 4a8ab340130d   alpine    "sh -c 'while true; …"   16 seconds ago   Up 16 seconds (Paused)             pulso-sistema
+2026-12-11T23:05:42.6893324Z 
+2026-12-11T23:05:42.6894133Z $ docker unpause pulso-sistema
+2026-12-11T23:05:42.7042960Z pulso-sistema
+2026-12-11T23:05:42.7050479Z 
+2026-12-11T23:05:42.7051015Z $ docker ps --filter name=pulso-sistema
+2026-12-11T23:05:42.7203986Z CONTAINER ID   IMAGE     COMMAND                  CREATED          STATUS          PORTS     NAMES
+2026-12-11T23:05:42.7204978Z 4a8ab340130d   alpine    "sh -c 'while true; …"   16 seconds ago   Up 16 seconds             pulso-sistema
+2026-12-11T23:05:42.7213084Z 
+2026-12-11T23:05:42.7213518Z $ docker stop pulso-sistema
+2026-12-11T23:05:52.7987032Z pulso-sistema
+2026-12-11T23:05:52.7998171Z 
+2026-12-11T23:05:52.7999228Z $ docker rm pulso-sistema
+2026-12-11T23:05:52.8127445Z pulso-sistema
+2026-12-11T23:05:52.8136032Z 
+2026-12-11T23:05:52.8136712Z $ docker system df
+2026-12-11T23:05:52.9308230Z TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+2026-12-11T23:05:52.9308834Z Images          8         1         3.872GB   3.688GB (95%)
+2026-12-11T23:05:52.9309315Z Containers      1         1         4.096kB   0B (0%)
+2026-12-11T23:05:52.9309631Z Local Volumes   0         0         0B        0B
+2026-12-11T23:05:52.9309956Z Build Cache     0         0         0B        0B
+2026-12-11T23:05:52.9321353Z 
+2026-12-11T23:05:52.9321964Z $ docker container prune -f --filter label=laboratorio.docker.i=ci
+2026-12-11T23:05:52.9421607Z Total reclaimed space: 0B
+2026-12-11T23:05:52.9454436Z 
+2026-12-11T23:05:52.9454980Z === Ejercicio 4: Redes bridge ===
+2026-12-11T23:05:52.9455307Z 
+2026-12-11T23:05:52.9455662Z $ docker network create --driver bridge --label laboratorio.docker.i=ci red-frontal
+2026-12-11T23:05:52.9718183Z 68d7dc6d2a923291046d07a7f4d7102ccf8574ef0b783ab9f1835b22583294a5
+2026-12-11T23:05:52.9727310Z 
+2026-12-11T23:05:52.9727839Z $ docker network create --driver bridge --label laboratorio.docker.i=ci red-interna
+2026-12-11T23:05:52.9992883Z 6990326af17d3156f16c05ce8a36eaa009d37f02f4f8c352983add774ce3ef78
+2026-12-11T23:05:52.9999981Z 
+2026-12-11T23:05:53.0000437Z $ docker network ls
+2026-12-11T23:05:53.0091931Z NETWORK ID     NAME          DRIVER    SCOPE
+2026-12-11T23:05:53.0092560Z 314d3770a4cb   bridge        bridge    local
+2026-12-11T23:05:53.0093024Z 206c986c7363   host          host      local
+2026-12-11T23:05:53.0093375Z 5eab13dc6859   none          null      local
+2026-12-11T23:05:53.0093841Z 68d7dc6d2a92   red-frontal   bridge    local
+2026-12-11T23:05:53.0094318Z 6990326af17d   red-interna   bridge    local
+2026-12-11T23:05:53.0101073Z 
+2026-12-11T23:05:53.0101352Z $ docker network inspect red-frontal red-interna
+2026-12-11T23:05:53.0205590Z [
+2026-12-11T23:05:53.0205860Z     {
+2026-12-11T23:05:53.0206194Z         "Name": "red-frontal",
+2026-12-11T23:05:53.0206583Z         "Id": "68d7dc6d2a923291046d07a7f4d7102ccf8574ef0b783ab9f1835b22583294a5",
+2026-12-11T23:05:53.0206998Z         "Created": "2026-12-11T23:05:52.953600348Z",
+2026-12-11T23:05:53.0207305Z         "Scope": "local",
+2026-12-11T23:05:53.0207545Z         "Driver": "bridge",
+2026-12-11T23:05:53.0208052Z         "EnableIPv4": true,
+2026-12-11T23:05:53.0208339Z         "EnableIPv6": false,
+2026-12-11T23:05:53.0208826Z         "IPAM": {
+2026-12-11T23:05:53.0209165Z             "Driver": "default",
+2026-12-11T23:05:53.0209477Z             "Options": {},
+2026-12-11T23:05:53.0209766Z             "Config": [
+2026-12-11T23:05:53.0210045Z                 {
+2026-12-11T23:05:53.0210403Z                     "Subnet": "172.18.0.0/16",
+2026-12-11T23:05:53.0210731Z                     "Gateway": "172.18.0.1"
+2026-12-11T23:05:53.0210981Z                 }
+2026-12-11T23:05:53.0211194Z             ]
+2026-12-11T23:05:53.0211396Z         },
+2026-12-11T23:05:53.0211627Z         "Internal": false,
+2026-12-11T23:05:53.0211875Z         "Attachable": false,
+2026-12-11T23:05:53.0212099Z         "Ingress": false,
+2026-12-11T23:05:53.0212348Z         "ConfigFrom": {
+2026-12-11T23:05:53.0212761Z             "Network": ""
+2026-12-11T23:05:53.0213076Z         },
+2026-12-11T23:05:53.0213283Z         "ConfigOnly": false,
+2026-12-11T23:05:53.0213504Z         "Options": {},
+2026-12-11T23:05:53.0213740Z         "Labels": {
+2026-12-11T23:05:53.0213982Z             "laboratorio.docker.i": "ci"
+2026-12-11T23:05:53.0214253Z         },
+2026-12-11T23:05:53.0214479Z         "Containers": {},
+2026-12-11T23:05:53.0214697Z         "Status": {
+2026-12-11T23:05:53.0214920Z             "IPAM": {
+2026-12-11T23:05:53.0215140Z                 "Subnets": {
+2026-12-11T23:05:53.0215402Z                     "172.18.0.0/16": {
+2026-12-11T23:05:53.0215906Z                         "IPsInUse": 3,
+2026-12-11T23:05:53.0216184Z                         "DynamicIPsAvailable": 65533
+2026-12-11T23:05:53.0216460Z                     }
+2026-12-11T23:05:53.0216673Z                 }
+2026-12-11T23:05:53.0216882Z             }
+2026-12-11T23:05:53.0217103Z         }
+2026-12-11T23:05:53.0217371Z     },
+2026-12-11T23:05:53.0217559Z     {
+2026-12-11T23:05:53.0217773Z         "Name": "red-interna",
+2026-12-11T23:05:53.0218136Z         "Id": "6990326af17d3156f16c05ce8a36eaa009d37f02f4f8c352983add774ce3ef78",
+2026-12-11T23:05:53.0218678Z         "Created": "2026-12-11T23:05:52.981510689Z",
+2026-12-11T23:05:53.0219027Z         "Scope": "local",
+2026-12-11T23:05:53.0219337Z         "Driver": "bridge",
+2026-12-11T23:05:53.0219644Z         "EnableIPv4": true,
+2026-12-11T23:05:53.0220019Z         "EnableIPv6": false,
+2026-12-11T23:05:53.0220329Z         "IPAM": {
+2026-12-11T23:05:53.0220610Z             "Driver": "default",
+2026-12-11T23:05:53.0220927Z             "Options": {},
+2026-12-11T23:05:53.0221238Z             "Config": [
+2026-12-11T23:05:53.0221565Z                 {
+2026-12-11T23:05:53.0221855Z                     "Subnet": "172.19.0.0/16",
+2026-12-11T23:05:53.0222186Z                     "Gateway": "172.19.0.1"
+2026-12-11T23:05:53.0222499Z                 }
+2026-12-11T23:05:53.0222782Z             ]
+2026-12-11T23:05:53.0223044Z         },
+2026-12-11T23:05:53.0223339Z         "Internal": false,
+2026-12-11T23:05:53.0223648Z         "Attachable": false,
+2026-12-11T23:05:53.0223939Z         "Ingress": false,
+2026-12-11T23:05:53.0224220Z         "ConfigFrom": {
+2026-12-11T23:05:53.0224538Z             "Network": ""
+2026-12-11T23:05:53.0224789Z         },
+2026-12-11T23:05:53.0225056Z         "ConfigOnly": false,
+2026-12-11T23:05:53.0225355Z         "Options": {},
+2026-12-11T23:05:53.0225623Z         "Labels": {
+2026-12-11T23:05:53.0225917Z             "laboratorio.docker.i": "ci"
+2026-12-11T23:05:53.0226210Z         },
+2026-12-11T23:05:53.0226477Z         "Containers": {},
+2026-12-11T23:05:53.0226760Z         "Status": {
+2026-12-11T23:05:53.0227034Z             "IPAM": {
+2026-12-11T23:05:53.0227378Z                 "Subnets": {
+2026-12-11T23:05:53.0227631Z                     "172.19.0.0/16": {
+2026-12-11T23:05:53.0227958Z                         "IPsInUse": 3,
+2026-12-11T23:05:53.0228313Z                         "DynamicIPsAvailable": 65533
+2026-12-11T23:05:53.0228846Z                     }
+2026-12-11T23:05:53.0229145Z                 }
+2026-12-11T23:05:53.0229390Z             }
+2026-12-11T23:05:53.0229803Z         }
+2026-12-11T23:05:53.0230016Z     }
+2026-12-11T23:05:53.0230226Z ]
+2026-12-11T23:05:53.0258095Z 
+2026-12-11T23:05:53.0258702Z === Ejercicio 5: Puertos ===
+2026-12-11T23:05:53.0258943Z 
+2026-12-11T23:05:53.0259378Z $ docker run -d --name bd-redis --label laboratorio.docker.i=ci --network red-interna redis:alpine
+2026-12-11T23:05:53.0564823Z 11a5369b683c30dd2560e962751aa295710b417cf857b4cbac219ec4cfb9b3e9
+2026-12-11T23:05:53.1528666Z 
+2026-12-11T23:05:53.1530163Z $ docker run -d --name web-publica --label laboratorio.docker.i=ci --network red-frontal -p 8080:80 nginx:alpine
+2026-12-11T23:05:53.1637978Z Unable to find image 'nginx:alpine' locally
+2026-12-11T23:05:53.3350129Z alpine: Pulling from library/nginx
+2026-12-11T23:05:53.4552872Z 2059805b74b5: Pulling fs layer
+2026-12-11T23:05:53.4553540Z f4ebd0cf1851: Pulling fs layer
+2026-12-11T23:05:53.4553859Z d72716520005: Pulling fs layer
+2026-12-11T23:05:53.4554108Z 881fc932939e: Pulling fs layer
+2026-12-11T23:05:53.4554378Z efd59dbee6cb: Pulling fs layer
+2026-12-11T23:05:53.4554719Z a9c6fa43bf1a: Pulling fs layer
+2026-12-11T23:05:53.4555086Z 1dbf173d44d8: Pulling fs layer
+2026-12-11T23:05:53.4555409Z 430378e043df: Pulling fs layer
+2026-12-11T23:05:53.5656139Z efd59dbee6cb: Download complete
+2026-12-11T23:05:53.5657518Z f4ebd0cf1851: Download complete
+2026-12-11T23:05:53.5662417Z 430378e043df: Download complete
+2026-12-11T23:05:53.5663757Z 4778aed48e94: Download complete
+2026-12-11T23:05:53.5665573Z 176c7c726bc3: Download complete
+2026-12-11T23:05:53.5666749Z d72716520005: Download complete
+2026-12-11T23:05:53.5668230Z 1dbf173d44d8: Download complete
+2026-12-11T23:05:53.5671550Z a9c6fa43bf1a: Download complete
+2026-12-11T23:05:53.6678229Z 881fc932939e: Download complete
+2026-12-11T23:05:53.6749518Z 881fc932939e: Pull complete
+2026-12-11T23:05:53.7659415Z 2059805b74b5: Download complete
+2026-12-11T23:05:53.7667450Z efd59dbee6cb: Pull complete
+2026-12-11T23:05:53.7676786Z f4ebd0cf1851: Pull complete
+2026-12-11T23:05:53.7683210Z 430378e043df: Pull complete
+2026-12-11T23:05:53.7691182Z d72716520005: Pull complete
+2026-12-11T23:05:53.7714814Z 1dbf173d44d8: Pull complete
+2026-12-11T23:05:53.7722759Z a9c6fa43bf1a: Pull complete
+2026-12-11T23:05:53.9610282Z 2059805b74b5: Pull complete
+2026-12-11T23:05:53.9610887Z Digest: sha256:15306c4d74667b1bc983f3683fd35331b2eceb1325c860df6905b568b3a0ebbb
+2026-12-11T23:05:53.9611638Z Status: Downloaded newer image for nginx:alpine
+2026-12-11T23:05:54.0233914Z 64dd088ba4f2e4e2e084c9cd0188d72b0c443406a9e27dd1aae35017a67a41d0
+2026-12-11T23:05:54.3062161Z 
+2026-12-11T23:05:54.3063018Z $ docker ps
+2026-12-11T23:05:54.3364766Z CONTAINER ID   IMAGE          COMMAND                  CREATED          STATUS                  PORTS                                     NAMES
+2026-12-11T23:05:54.3372573Z 64dd088ba4f2   nginx:alpine   "/docker-entrypoint.…"   1 second ago     Up Less than a second   0.0.0.0:8080->80/tcp, [::]:8080->80/tcp   web-publica
+2026-12-11T23:05:54.3373744Z 11a5369b683c   redis:alpine   "docker-entrypoint.s…"   1 second ago     Up 1 second             6379/tcp                                  bd-redis
+2026-12-11T23:05:54.3374549Z 6f31231349a6   redis:alpine   "docker-entrypoint.s…"   29 seconds ago   Up 28 seconds           6379/tcp                                  almacen-cache
+2026-12-11T23:05:54.3374989Z 
+2026-12-11T23:05:54.3375085Z $ docker port web-publica
+2026-12-11T23:05:54.3467252Z 80/tcp -> 0.0.0.0:8080
+2026-12-11T23:05:54.3467701Z 80/tcp -> [::]:8080
+2026-12-11T23:05:54.3476105Z 
+2026-12-11T23:05:54.3476615Z $ docker port bd-redis
+2026-12-11T23:05:54.3579376Z 
+2026-12-11T23:05:54.3673517Z $ docker inspect -f \{\{json\ .NetworkSettings.Ports\}\} bd-redis
+2026-12-11T23:05:54.3673966Z {"6379/tcp":null}
+2026-12-11T23:05:54.3680108Z 
+2026-12-11T23:05:54.3680949Z $ curl -fsSI --retry 5 --retry-connrefused http://localhost:8080/
+2026-12-11T23:05:54.3731153Z HTTP/1.1 200 OK
+2026-12-11T23:05:54.3731957Z Server: nginx/1.31.11
+2026-12-11T23:05:54.3732378Z Date: Fri, 11 Dec 2026 23:05:54 GMT
+2026-12-11T23:05:54.3732859Z Content-Type: text/html
+2026-12-11T23:05:54.3733238Z Content-Length: 896
+2026-12-11T23:05:54.3733552Z Last-Modified: Wed, 02 Dec 2026 18:21:47 GMT
+2026-12-11T23:05:54.3733915Z Connection: keep-alive
+2026-12-11T23:05:54.3734224Z ETag: "6b1061bb-380"
+2026-12-11T23:05:54.3734449Z Accept-Ranges: bytes
+2026-12-11T23:05:54.3734564Z 
+2026-12-11T23:05:54.3763632Z 
+2026-12-11T23:05:54.3764298Z === Ejercicio 6: Aislamiento DNS ===
+2026-12-11T23:05:54.3764549Z 
+2026-12-11T23:05:54.3764776Z $ docker exec web-publica nslookup bd-redis 127.0.0.11
+2026-12-11T23:05:54.4130493Z Server:		127.0.0.11
+2026-12-11T23:05:54.4142676Z Address:	127.0.0.11:53
+2026-12-11T23:05:54.4142908Z 
+2026-12-11T23:05:54.4143684Z ** server can't find bd-redis: SERVFAIL
+2026-12-11T23:05:54.4146127Z 
+2026-12-11T23:05:54.4146471Z ** server can't find bd-redis: SERVFAIL
+2026-12-11T23:05:54.4146997Z 
+2026-12-11T23:05:54.4160621Z Fallo DNS esperado: revisar salida anterior.
+2026-12-11T23:05:54.4160955Z 
+2026-12-11T23:05:54.4161184Z $ docker run --rm --network red-interna alpine nslookup bd-redis 127.0.0.11
+2026-12-11T23:05:54.5218668Z Server:		127.0.0.11
+2026-12-11T23:05:54.5233114Z Address:	127.0.0.11:53
+2026-12-11T23:05:54.5233763Z 
+2026-12-11T23:05:54.5234305Z Non-authoritative answer:
+2026-12-11T23:05:54.5234690Z 
+2026-12-11T23:05:54.5234969Z Non-authoritative answer:
+2026-12-11T23:05:54.5235354Z Name:	bd-redis
+2026-12-11T23:05:54.5235762Z Address: 172.19.0.2
+2026-12-11T23:05:54.5236053Z 
+2026-12-11T23:05:54.5772179Z 
+2026-12-11T23:05:54.5773062Z === Ejercicio 7: Alias ===
+2026-12-11T23:05:54.5773319Z 
+2026-12-11T23:05:54.5773641Z $ docker network connect --alias cache-compartida red-interna web-publica
+2026-12-11T23:05:54.5962389Z 
+2026-12-11T23:05:54.5963272Z $ docker network inspect -f \{\{range\ .Containers\}\}\{\{.Name\}\}\ \{\{.IPv4Address\}\}\{\{println\}\}\{\{end\}\} red-interna
+2026-12-11T23:05:54.6065836Z bd-redis 172.19.0.2/16
+2026-12-11T23:05:54.6068136Z web-publica 172.19.0.3/16
+2026-12-11T23:05:54.6068366Z 
+2026-12-11T23:05:54.6074841Z 
+2026-12-11T23:05:54.6075202Z $ docker run --rm --network red-interna alpine nslookup cache-compartida 127.0.0.11
+2026-12-11T23:05:54.7143183Z Server:		127.0.0.11
+2026-12-11T23:05:54.7144938Z Address:	127.0.0.11:53
+2026-12-11T23:05:54.7145407Z 
+2026-12-11T23:05:54.7146198Z Non-authoritative answer:
+2026-12-11T23:05:54.7146615Z Name:	cache-compartida
+2026-12-11T23:05:54.7147005Z Address: 172.19.0.3
+2026-12-11T23:05:54.7147194Z 
+2026-12-11T23:05:54.7147336Z Non-authoritative answer:
+2026-12-11T23:05:54.7147613Z 
+2026-12-11T23:05:54.7716244Z 
+2026-12-11T23:05:54.7717133Z $ docker network disconnect red-interna web-publica
+2026-12-11T23:05:54.8128938Z 
+2026-12-11T23:05:54.8129973Z $ docker run --rm --network red-interna alpine nslookup cache-compartida 127.0.0.11
+2026-12-11T23:05:54.9187432Z Server:		127.0.0.11
+2026-12-11T23:05:54.9188251Z Address:	127.0.0.11:53
+2026-12-11T23:05:54.9188762Z 
+2026-12-11T23:05:54.9189086Z ** server can't find cache-compartida: SERVFAIL
+2026-12-11T23:05:54.9189695Z 
+2026-12-11T23:05:54.9189934Z ** server can't find cache-compartida: SERVFAIL
+2026-12-11T23:05:54.9190404Z 
+2026-12-11T23:05:54.9771469Z Fallo DNS esperado: revisar salida anterior.
+2026-12-11T23:05:54.9794833Z 
+2026-12-11T23:05:54.9795586Z === Ejercicio 8: Copia de archivos ===
+2026-12-11T23:05:54.9795866Z 
+2026-12-11T23:05:54.9796193Z $ docker run -d --name inspector-app --label laboratorio.docker.i=ci --network red-frontal alpine sleep 1800
+2026-12-11T23:05:55.0055666Z f9fc0edd195c667bcfdc25802cd73af4abd1af135b87707224892d494eb0a137
+2026-12-11T23:05:55.0832065Z 
+2026-12-11T23:05:55.0833354Z $ docker cp evidencias/nota-lab.txt inspector-app:/tmp/nota-lab.txt
+2026-12-11T23:05:55.0968348Z 
+2026-12-11T23:05:55.0970625Z $ docker exec inspector-app sh -c cat\ /tmp/nota-lab.txt\ \>\ /tmp/salida-lab.txt\;\ date\ \>\>\ /tmp/salida-lab.txt
+2026-12-11T23:05:55.1356388Z 
+2026-12-11T23:05:55.1357093Z $ docker cp inspector-app:/tmp/salida-lab.txt evidencias/salida-lab.txt
+2026-12-11T23:05:55.1471408Z 
+2026-12-11T23:05:55.1471881Z $ cat evidencias/salida-lab.txt
+2026-12-11T23:05:55.1491698Z Laboratorio Docker I - UPS
+2026-12-11T23:05:55.1492052Z Fri Dec 11 23:05:55 UTC 2026
+2026-12-11T23:05:55.1494359Z 
+2026-12-11T23:05:55.1494935Z $ docker inspect -f \{\{.Name\}\}\ \{\{.State.Status\}\}\ \{\{range\ .NetworkSettings.Networks\}\}\{\{.IPAddress\}\}\{\{end\}\} inspector-app
+2026-12-11T23:05:55.1587095Z /inspector-app running 172.18.0.3
+2026-12-11T23:05:55.1619833Z 
+2026-12-11T23:05:55.1621853Z === Ejercicio 9: None y host ===
+2026-12-11T23:05:55.1622149Z 
+2026-12-11T23:05:55.1622244Z $ uname -s
+2026-12-11T23:05:55.1622442Z Linux
+2026-12-11T23:05:55.1622554Z 
+2026-12-11T23:05:55.1622687Z $ docker info --format \{\{.OperatingSystem\}\}
+2026-12-11T23:05:58.6012852Z Ubuntu 26.04.1 LTS
+2026-12-11T23:05:58.6024110Z 
+2026-12-11T23:05:58.6024934Z $ docker run --rm --network none alpine ip addr
+2026-12-11T23:05:58.6912280Z 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN qlen 1000
+2026-12-11T23:05:58.6912998Z     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+2026-12-11T23:05:58.6913388Z     inet 127.0.0.1/8 scope host lo
+2026-12-11T23:05:58.6913739Z        valid_lft forever preferred_lft forever
+2026-12-11T23:05:58.6914178Z     inet6 ::1/128 scope host 
+2026-12-11T23:05:58.6914547Z        valid_lft forever preferred_lft forever
+2026-12-11T23:05:58.7148990Z 
+2026-12-11T23:05:58.7149615Z $ docker run --rm --network host alpine ip addr
+2026-12-11T23:05:58.8014341Z 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN qlen 1000
+2026-12-11T23:05:58.8015196Z     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+2026-12-11T23:05:58.8015595Z     inet 127.0.0.1/8 scope host lo
+2026-12-11T23:05:58.8015960Z        valid_lft forever preferred_lft forever
+2026-12-11T23:05:58.8016439Z     inet6 ::1/128 scope host noprefixroute 
+2026-12-11T23:05:58.8017108Z        valid_lft forever preferred_lft forever
+2026-12-11T23:05:58.8017666Z 2: enp39s0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9001 qdisc mq state UP qlen 1000
+2026-12-11T23:05:58.8018335Z     link/ether 0a:ff:ca:4d:bd:a7 brd ff:ff:ff:ff:ff:ff
+2026-12-11T23:05:58.8020164Z     inet 10.0.141.64/20 brd 10.0.143.255 scope global dynamic enp39s0
+2026-12-11T23:05:58.8022458Z        valid_lft 3532sec preferred_lft 3532sec
+2026-12-11T23:05:58.8022787Z     inet6 fe80::8ff:caff:fe4d:bda7/64 scope link 
+2026-12-11T23:05:58.8023092Z        valid_lft forever preferred_lft forever
+2026-12-11T23:05:58.8023473Z 3: docker0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP 
+2026-12-11T23:05:58.8023908Z     link/ether ce:42:f5:2a:c3:35 brd ff:ff:ff:ff:ff:ff
+2026-12-11T23:05:58.8024267Z     inet 172.17.0.1/16 brd 172.17.255.255 scope global docker0
+2026-12-11T23:05:58.8024610Z        valid_lft forever preferred_lft forever
+2026-12-11T23:05:58.8024959Z     inet6 fe80::cc42:f5ff:fe2a:c335/64 scope link 
+2026-12-11T23:05:58.8025317Z        valid_lft forever preferred_lft forever
+2026-12-11T23:05:58.8025872Z 4: vethe8e779f@enp39s0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master docker0 state UP 
+2026-12-11T23:05:58.8026316Z     link/ether f2:ba:85:90:2a:34 brd ff:ff:ff:ff:ff:ff
+2026-12-11T23:05:58.8026613Z     inet6 fe80::f0ba:85ff:fe90:2a34/64 scope link 
+2026-12-11T23:05:58.8026883Z        valid_lft forever preferred_lft forever
+2026-12-11T23:05:58.8027305Z 7: br-68d7dc6d2a92: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP 
+2026-12-11T23:05:58.8027705Z     link/ether 0e:4a:82:32:ad:ef brd ff:ff:ff:ff:ff:ff
+2026-12-11T23:05:58.8028045Z     inet 172.18.0.1/16 brd 172.18.255.255 scope global br-68d7dc6d2a92
+2026-12-11T23:05:58.8028375Z        valid_lft forever preferred_lft forever
+2026-12-11T23:05:58.8028955Z     inet6 fe80::c4a:82ff:fe32:adef/64 scope link 
+2026-12-11T23:05:58.8029341Z        valid_lft forever preferred_lft forever
+2026-12-11T23:05:58.8029722Z 8: br-6990326af17d: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP 
+2026-12-11T23:05:58.8030110Z     link/ether 72:3d:38:98:24:1f brd ff:ff:ff:ff:ff:ff
+2026-12-11T23:05:58.8030466Z     inet 172.19.0.1/16 brd 172.19.255.255 scope global br-6990326af17d
+2026-12-11T23:05:58.8030771Z        valid_lft forever preferred_lft forever
+2026-12-11T23:05:58.8031077Z     inet6 fe80::703d:38ff:fe98:241f/64 scope link 
+2026-12-11T23:05:58.8031374Z        valid_lft forever preferred_lft forever
+2026-12-11T23:05:58.8031801Z 9: veth909e4da@enp39s0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master br-6990326af17d state UP 
+2026-12-11T23:05:58.8032281Z     link/ether 76:1f:7b:d7:53:f5 brd ff:ff:ff:ff:ff:ff
+2026-12-11T23:05:58.8032577Z     inet6 fe80::741f:7bff:fed7:53f5/64 scope link 
+2026-12-11T23:05:58.8032890Z        valid_lft forever preferred_lft forever
+2026-12-11T23:05:58.8033323Z 10: veth79e7eef@enp39s0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master br-68d7dc6d2a92 state UP 
+2026-12-11T23:05:58.8033765Z     link/ether aa:0f:5c:1f:95:6d brd ff:ff:ff:ff:ff:ff
+2026-12-11T23:05:58.8034062Z     inet6 fe80::a80f:5cff:fe1f:956d/64 scope link 
+2026-12-11T23:05:58.8034343Z        valid_lft forever preferred_lft forever
+2026-12-11T23:05:58.8034763Z 19: veth4807e75@enp39s0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master br-68d7dc6d2a92 state UP 
+2026-12-11T23:05:58.8035206Z     link/ether b2:7e:85:f5:a2:5e brd ff:ff:ff:ff:ff:ff
+2026-12-11T23:05:58.8035486Z     inet6 fe80::b07e:85ff:fef5:a25e/64 scope link 
+2026-12-11T23:05:58.8035808Z        valid_lft forever preferred_lft forever
+2026-12-11T23:05:58.8273162Z 
+2026-12-11T23:05:58.8274234Z === Ejercicio 10: Namespace compartido ===
+2026-12-11T23:05:58.8274513Z 
+2026-12-11T23:05:58.8274986Z $ docker run -d --name servicio-objetivo --label laboratorio.docker.i=ci --network red-frontal alpine sleep 300
+2026-12-11T23:05:58.8525995Z 0918a5e866f2b3bbe1e173d1f64ca870a8b6229147a9dfb6d92498e300f7c9e0
+2026-12-11T23:05:58.9242792Z 
+2026-12-11T23:05:58.9243952Z $ docker inspect -f \{\{.Name\}\}\ \{\{range\ .NetworkSettings.Networks\}\}\{\{.IPAddress\}\}\{\{end\}\} servicio-objetivo
+2026-12-11T23:05:58.9346603Z /servicio-objetivo 172.18.0.4
+2026-12-11T23:05:58.9355662Z 
+2026-12-11T23:05:58.9356594Z $ docker run --rm --network container:servicio-objetivo alpine sh -c ip\ addr\;\ ip\ route\;\ wget\ -O\ -\ http://web-publica/
+2026-12-11T23:05:59.0229353Z 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN qlen 1000
+2026-12-11T23:05:59.0230039Z     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+2026-12-11T23:05:59.0230411Z     inet 127.0.0.1/8 scope host lo
+2026-12-11T23:05:59.0230788Z        valid_lft forever preferred_lft forever
+2026-12-11T23:05:59.0231204Z     inet6 ::1/128 scope host 
+2026-12-11T23:05:59.0231563Z        valid_lft forever preferred_lft forever
+2026-12-11T23:05:59.0232066Z 2: eth0@if20: <BROADCAST,MULTICAST,UP,LOWER_UP,M-DOWN> mtu 1500 qdisc noqueue state UP 
+2026-12-11T23:05:59.0232543Z     link/ether ea:4e:d8:e5:a9:13 brd ff:ff:ff:ff:ff:ff
+2026-12-11T23:05:59.0232845Z     inet 172.18.0.4/16 brd 172.18.255.255 scope global eth0
+2026-12-11T23:05:59.0233250Z        valid_lft forever preferred_lft forever
+2026-12-11T23:05:59.0233547Z default via 172.18.0.1 dev eth0 
+2026-12-11T23:05:59.0233824Z 172.18.0.0/16 dev eth0 scope link  src 172.18.0.4 
+2026-12-11T23:05:59.0239592Z Connecting to web-publica (172.18.0.2:80)
+2026-12-11T23:05:59.0242214Z writing to stdout
+2026-12-11T23:05:59.0242982Z -                    100% |********************************|   896  0:00:00 ETA
+2026-12-11T23:05:59.0243918Z written to stdout
+2026-12-11T23:05:59.0253932Z <!DOCTYPE html>
+2026-12-11T23:05:59.0254363Z <html>
+2026-12-11T23:05:59.0254705Z <head>
+2026-12-11T23:05:59.0255002Z <title>Welcome to nginx!</title>
+2026-12-11T23:05:59.0255343Z <style>
+2026-12-11T23:05:59.0255706Z html { color-scheme: light dark; }
+2026-12-11T23:05:59.0256103Z body { width: 35em; margin: 0 auto;
+2026-12-11T23:05:59.0256550Z font-family: Tahoma, Verdana, Arial, sans-serif; }
+2026-12-11T23:05:59.0256971Z </style>
+2026-12-11T23:05:59.0257226Z </head>
+2026-12-11T23:05:59.0257489Z <body>
+2026-12-11T23:05:59.0257776Z <h1>Welcome to nginx!</h1>
+2026-12-11T23:05:59.0258185Z <p>If you see this page, nginx is successfully installed and working.
+2026-12-11T23:05:59.0259043Z Further configuration is required for the web server, reverse proxy, 
+2026-12-11T23:05:59.0259657Z API gateway, load balancer, content cache, or other features.</p>
+2026-12-11T23:05:59.0259969Z 
+2026-12-11T23:05:59.0260171Z <p>For online documentation and support please refer to
+2026-12-11T23:05:59.0260676Z <a href="https://nginx.org/">nginx.org</a>.<br/>
+2026-12-11T23:05:59.0261062Z To engage with the community please visit
+2026-12-11T23:05:59.0261535Z <a href="https://community.nginx.org/">community.nginx.org</a>.<br/>
+2026-12-11T23:05:59.0262034Z For enterprise grade support, professional services, additional 
+2026-12-11T23:05:59.0262909Z security features and capabilities please refer to
+2026-12-11T23:05:59.0263380Z <a href="https://f5.com/nginx">f5.com/nginx</a>.</p>
+2026-12-11T23:05:59.0263642Z 
+2026-12-11T23:05:59.0263773Z <p><em>Thank you for using nginx.</em></p>
+2026-12-11T23:05:59.0264114Z </body>
+2026-12-11T23:05:59.0264361Z </html>
+2026-12-11T23:05:59.0482144Z 
+2026-12-11T23:05:59.0483222Z $ docker rm -f almacen-cache bd-redis web-publica inspector-app servicio-objetivo
+2026-12-11T23:05:59.1652261Z almacen-cache
+2026-12-11T23:05:59.1786805Z bd-redis
+2026-12-11T23:05:59.1942830Z web-publica
+2026-12-11T23:05:59.1943288Z inspector-app
+2026-12-11T23:05:59.1943565Z servicio-objetivo
+2026-12-11T23:05:59.1954317Z 
+2026-12-11T23:05:59.1955380Z $ docker network rm red-frontal red-interna
+2026-12-11T23:05:59.2667805Z red-frontal
+2026-12-11T23:05:59.3257774Z red-interna
+2026-12-11T23:05:59.3270685Z 
+2026-12-11T23:05:59.3271225Z $ docker ps -a
+2026-12-11T23:05:59.3366856Z CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+2026-12-11T23:05:59.3374897Z 
+2026-12-11T23:05:59.3375756Z $ docker network ls
+2026-12-11T23:05:59.3468358Z NETWORK ID     NAME      DRIVER    SCOPE
+2026-12-11T23:05:59.3468953Z 314d3770a4cb   bridge    bridge    local
+2026-12-11T23:05:59.3469468Z 206c986c7363   host      host      local
+2026-12-11T23:05:59.3469746Z 5eab13dc6859   none      null      local
