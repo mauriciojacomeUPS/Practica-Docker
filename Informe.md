@@ -1,11 +1,11 @@
-# Informe técnico preliminar: Laboratorio Docker I
+# Informe técnico: Laboratorio Docker I
 
 **Universidad Politécnica Salesiana — Ingeniería en Ciencias de la Computación**  
 **Asignatura:** Sistemas Distribuidos  
 **Estudiante:** Mauricio Jácome  
 **Docente:** J. Proaño — 2026
 
-> Estado: solución preparada, ejecución real pendiente de verificar. Los resultados descritos son esperados, no capturas ni mediciones reales.
+> **Ejecución exitosa verificada en Ubuntu 26.04.1 LTS / Docker Engine 29.4.2**, el 11 de diciembre de 2026. [GitHub Actions #1](https://github.com/mauriciojacomeUPS/Practica-Docker/actions/runs/48894784672).
 
 ## Introducción y objetivos
 
@@ -126,7 +126,20 @@ docker network ls
 
 Resultado esperado: el auxiliar comparte la configuración de red del objetivo y accede a Nginx; tras limpiar, no quedan recursos de esta práctica.
 
-## Conclusiones preliminares
+## Resultados observados en GitHub Actions
+
+1. Memoria 134217728 bytes; NanoCPUs 500000000; Reinicio=unless-stopped; Estado=running.
+2. CPU 0.00%, memoria 908 KiB / 15.33 GiB, dos PIDS. Logs: 23:05:29, 23:05:32, 23:05:35, 23:05:38 y 23:05:41 UTC; procesos sh y sleep.
+3. Pausa, reanudación, detención y eliminación confirmadas; el prune filtrado recuperó 0 B.
+4. red-frontal 172.18.0.0/16 y red-interna 172.19.0.0/16; ambas bridge con Containers: {}.
+5. Nginx: HTTP/1.1 200 OK y puerto 8080. Redis: {"6379/tcp":null}.
+6. Desde web-publica: SERVFAIL; desde red-interna: bd-redis 172.19.0.2.
+7. cache-compartida resolvió 172.19.0.3 y dejó de resolver después de desconectar.
+8. /inspector-app running 172.18.0.3; archivo de salida con texto y fecha real.
+9. Ubuntu 26.04.1 LTS. none: lo; host: lo, enp39s0, docker0 y otras interfaces.
+10. servicio-objetivo 172.18.0.4; wget obtuvo Welcome to nginx!; docker ps -a vacío y solo permanecieron bridge, host y none.
+
+## Conclusiones
 
 - Docker inspect permite comprobar la configuración de recursos y redes.
 - Las redes bridge delimitan la resolución DNS entre contenedores; publicar un puerto es una operación distinta.
@@ -135,7 +148,7 @@ Resultado esperado: el auxiliar comparte la configuración de red del objetivo y
 
 ## Evidencias
 
-Pendientes de verificación. No se han incorporado capturas simuladas como resultados reales. El workflow de GitHub Actions está configurado para intentar ejecutar la variante Linux y conservar los registros por ejercicio como artefactos.
+[Registro real de los diez ejercicios](evidencias/registro-linux.txt). [Artefacto de evidencias](https://github.com/mauriciojacomeUPS/Practica-Docker/actions/runs/48894784672/artifacts/16578909096). Los registros provienen de Linux, no de Docker Desktop.
 
 ## Referencia
 
