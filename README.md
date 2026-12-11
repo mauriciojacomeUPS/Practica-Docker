@@ -43,6 +43,14 @@ Guardar una captura al final de cada ejercicio y pulsar Enter. El script registr
 
 ## Evidencias e informe
 
-Pendientes de la ejecución real en Docker Desktop. Los resultados esperados no constituyen evidencias de ejecución.
+**Verificación exitosa en Linux (Ubuntu 26.04.1 LTS, Docker Engine 29.4.2).** La práctica se ejecutó el 11 de diciembre de 2026 mediante GitHub Actions. La variante Windows se mantiene disponible, pero no fue ejecutada en esta verificación.
 
 La limpieza del script se limita a los recursos del laboratorio y no elimina imágenes descargadas.
+
+
+- [Informe técnico](Informe.md)
+- [Registro real de los diez ejercicios](evidencias/registro-linux.txt)
+- [Ejecución de GitHub Actions](https://github.com/mauriciojacomeUPS/Practica-Docker/actions/runs/48894784672)
+- [Artefacto con 12 archivos de evidencia](https://github.com/mauriciojacomeUPS/Practica-Docker/actions/runs/48894784672/artifacts/16578909096)
+
+Para reproducir en Linux: `bash laboratorio-linux.sh`.
