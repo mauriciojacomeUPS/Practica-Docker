@@ -23,6 +23,8 @@ docker inspect -f '{{.HostConfig.Memory}} {{.HostConfig.NanoCpus}} {{.HostConfig
 
 Resultado esperado: memoria 134217728 bytes, NanoCpus 500000000, política unless-stopped y estado running.
 
+**Resultado obtenido (Linux):** Memoria 134217728 bytes; NanoCPUs 500000000; Reinicio=unless-stopped; Estado=running.
+
 ### 2. Monitoreo
 
 ```powershell
@@ -33,6 +35,8 @@ docker logs --tail 5 pulso-sistema
 ```
 
 Esperar al menos 15 segundos. Resultado esperado: consumo instantáneo, procesos internos y cinco líneas de fecha y hora. Las mediciones deben obtenerse durante la ejecución.
+
+**Resultado obtenido (Linux):** CPU 0.00%, memoria 908 KiB / 15.33 GiB, dos PIDS. Logs: 23:05:29, 23:05:32, 23:05:35, 23:05:38 y 23:05:41 UTC; procesos sh y sleep.
 
 ### 3. Ciclo de vida y limpieza
 
@@ -47,6 +51,8 @@ docker container prune
 
 Resultado esperado: el contenedor pasa por pausa, ejecución y detención hasta ser eliminado. La limpieza de contenedores detenidos no elimina imágenes ni redes. Los scripts utilizan un filtro por etiqueta para proteger recursos externos.
 
+**Resultado obtenido (Linux):** Pausa, reanudación, detención y eliminación confirmadas; el prune filtrado recuperó 0 B.
+
 ### 4. Redes bridge aisladas
 
 ```powershell
@@ -57,6 +63,8 @@ docker network inspect red-frontal red-interna
 ```
 
 Resultado esperado: ambas redes bridge tienen subredes asignadas y la sección Containers está vacía inicialmente.
+
+**Resultado obtenido (Linux):** red-frontal 172.18.0.0/16 y red-interna 172.19.0.0/16; ambas bridge con Containers: {}.
 
 ### 5. Despliegue segmentado y publicación de puertos
 
@@ -70,6 +78,8 @@ curl.exe -I http://localhost:8080/
 
 Resultado esperado: Nginx responde en localhost:8080 y Redis no publica puertos al host. En Linux se utiliza curl.
 
+**Resultado obtenido (Linux):** Nginx: HTTP/1.1 200 OK y puerto 8080. Redis: {"6379/tcp":null}.
+
 ### 6. DNS interno y aislamiento
 
 ```powershell
@@ -78,6 +88,8 @@ docker run --rm --network red-interna alpine nslookup bd-redis 127.0.0.11
 ```
 
 Resultado esperado: resolución fallida desde red-frontal y exitosa desde red-interna.
+
+**Resultado obtenido (Linux):** Desde web-publica: SERVFAIL; desde red-interna: bd-redis 172.19.0.2.
 
 ### 7. Conexión dinámica y alias
 
@@ -89,6 +101,8 @@ docker run --rm --network red-interna alpine nslookup cache-compartida 127.0.0.1
 ```
 
 Resultado esperado: el alias resuelve a la IP de web-publica en red-interna hasta que se desconecta.
+
+**Resultado obtenido (Linux):** cache-compartida resolvió 172.19.0.3 y dejó de resolver después de desconectar.
 
 ### 8. Copia de archivos e inspección
 
@@ -103,6 +117,8 @@ docker inspect -f '{{.Name}} {{.State.Status}} {{range .NetworkSettings.Networks
 
 Resultado esperado: archivo recuperado con texto y fecha, nombre /inspector-app, estado running y dirección IP asignada en red-frontal.
 
+**Resultado obtenido (Linux):** /inspector-app running 172.18.0.3; archivo de salida con texto y fecha real.
+
 ### 9. Modos none y host
 
 ```powershell
@@ -112,6 +128,8 @@ docker info --format '{{.OperatingSystem}}'
 ```
 
 Resultado esperado: solo lo en none; interfaces del entorno anfitrión en host. Debe indicarse si se usa Linux nativo o Docker Desktop, donde existen limitaciones y requisitos de habilitación.
+
+**Resultado obtenido (Linux):** Ubuntu 26.04.1 LTS. none: lo; host: lo, enp39s0, docker0 y otras interfaces.
 
 ### 10. Namespace compartido y limpieza final
 
@@ -126,18 +144,7 @@ docker network ls
 
 Resultado esperado: el auxiliar comparte la configuración de red del objetivo y accede a Nginx; tras limpiar, no quedan recursos de esta práctica.
 
-## Resultados observados en GitHub Actions
-
-1. Memoria 134217728 bytes; NanoCPUs 500000000; Reinicio=unless-stopped; Estado=running.
-2. CPU 0.00%, memoria 908 KiB / 15.33 GiB, dos PIDS. Logs: 23:05:29, 23:05:32, 23:05:35, 23:05:38 y 23:05:41 UTC; procesos sh y sleep.
-3. Pausa, reanudación, detención y eliminación confirmadas; el prune filtrado recuperó 0 B.
-4. red-frontal 172.18.0.0/16 y red-interna 172.19.0.0/16; ambas bridge con Containers: {}.
-5. Nginx: HTTP/1.1 200 OK y puerto 8080. Redis: {"6379/tcp":null}.
-6. Desde web-publica: SERVFAIL; desde red-interna: bd-redis 172.19.0.2.
-7. cache-compartida resolvió 172.19.0.3 y dejó de resolver después de desconectar.
-8. /inspector-app running 172.18.0.3; archivo de salida con texto y fecha real.
-9. Ubuntu 26.04.1 LTS. none: lo; host: lo, enp39s0, docker0 y otras interfaces.
-10. servicio-objetivo 172.18.0.4; wget obtuvo Welcome to nginx!; docker ps -a vacío y solo permanecieron bridge, host y none.
+**Resultado obtenido (Linux):** servicio-objetivo 172.18.0.4; wget obtuvo Welcome to nginx!; docker ps -a vacío y solo permanecieron bridge, host y none.
 
 ## Conclusiones
 
